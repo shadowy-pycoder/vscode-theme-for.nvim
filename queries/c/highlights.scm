@@ -22,6 +22,19 @@
   function: (identifier) @_fn
   arguments: (argument_list
     .
-    (identifier) @type)
+    (identifier) @type
+    .)
   (#lua-match? @_fn "_alignof$")
+  (#not-any-of? @type "struct" "union" "enum" "unsigned")
+  (#set! priority 130))
+
+(call_expression
+  function: (identifier) @_fn
+  arguments: (argument_list
+    .
+    (identifier) @keyword.type
+    .
+    (ERROR (identifier) @type))
+  (#lua-match? @_fn "_alignof$")
+  (#any-of? @keyword.type "struct" "union" "enum" "unsigned")
   (#set! priority 130))
