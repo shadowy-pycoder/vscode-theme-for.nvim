@@ -19,6 +19,24 @@
   (#set! priority 130))
 
 (call_expression
+  function: (parenthesized_expression
+    (identifier) @type)
+  (#any-of? @type "sp_u8" "sp_u16" "sp_u32" "sp_u64" "sp_i8" "sp_i16" "sp_i32" "sp_i64" "sp_s8" "sp_s16" "sp_s32" "sp_s64" "sp_b8" "sp_b32" "sp_f32" "sp_f64")
+  (#set! priority 130))
+
+(sizeof_expression
+  value: (parenthesized_expression
+    (identifier) @type)
+  (#any-of? @type "sp_u8" "sp_u16" "sp_u32" "sp_u64" "sp_i8" "sp_i16" "sp_i32" "sp_i64" "sp_s8" "sp_s16" "sp_s32" "sp_s64" "sp_b8" "sp_b32" "sp_f32" "sp_f64")
+  (#set! priority 130))
+
+(binary_expression
+  left: (parenthesized_expression
+    (identifier) @type)
+  (#any-of? @type "sp_u8" "sp_u16" "sp_u32" "sp_u64" "sp_i8" "sp_i16" "sp_i32" "sp_i64" "sp_s8" "sp_s16" "sp_s32" "sp_s64" "sp_b8" "sp_b32" "sp_f32" "sp_f64")
+  (#set! priority 130))
+
+(call_expression
   function: (identifier) @_fn
   arguments: (argument_list
     .
