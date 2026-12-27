@@ -376,7 +376,7 @@ local theme = lush(function(injected_functions)
 		sym("@keyword.modifier")({ fg = dark_blue }), -- keywords modifying other constructs (e.g. `const`, `static`, `public`)
 		sym("@keyword.repeat")({ Repeat }), -- keywords related to loops (e.g. `for` / `while`)
 		sym("@keyword.return")({ fg = dark_pink }), --  keywords like `return` and `yield`
-		sym("@keyword.debug")({ Debug }), -- keywords related to debugging
+		sym("@keyword.debug")({ Statement }), -- keywords related to debugging
 		sym("@keyword.exception")({ Exception }), -- keywords related to exceptions (e.g. `throw` / `catch`)
 
 		sym("@keyword.conditional")({ Conditional }), -- keywords related to conditionals (e.g. `if` / `else`)
